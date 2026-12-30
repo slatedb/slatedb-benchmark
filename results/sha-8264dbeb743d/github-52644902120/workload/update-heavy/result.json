@@ -1,0 +1,571 @@
+{
+  "status": "ok",
+  "task": "update-heavy",
+  "golden_id": "golden-150m-sha-8264dbeb743d",
+  "session": "github-52644902120",
+  "timestamp": "2026-12-30T01:27:27.653657648+00:00",
+  "actions_log_url": "https://github.com/slatedb/slatedb-benchmark/actions/runs/52644902120/job/162938308709",
+  "source": {
+    "slate_version": "sha-8264dbeb743d",
+    "slate_commit": "8264dbeb743dfc8ff74c83162422f1eecbcf0c1b",
+    "runner_version": "0.1.0",
+    "runner_commit": "779ba1de783be04cab84c9f5ace6975ff838df0d",
+    "lockfile_sha256": "6b629a156a8d001216f0135c99b677af4f67b6658e1b5f7608a8bd9697ec8ed6"
+  },
+  "environment": {
+    "runner_type": "c7g.8xlarge",
+    "runner_region": "Ashburn, Virginia, US",
+    "hostname": "ip-172-31-3-117",
+    "cpu_model": "Neoverse-V1",
+    "cpu_cores": 32,
+    "ram_bytes": 66187128832,
+    "local_disk": "/dev/root:/, /dev/nvme0n1p16:/boot, /dev/nvme0n1p15:/boot/efi",
+    "os": "Ubuntu 24.04",
+    "kernel": "7.0.0-1018-aws",
+    "object_store": "s3",
+    "endpoint": "AWS default",
+    "region": "us-east-1"
+  },
+  "configuration": {
+    "scale": 1.0,
+    "dataset": {
+      "record_count": 150000000,
+      "key_bytes": 20,
+      "value_bytes": 400,
+      "value_compression_ratio": 1.0
+    },
+    "caches": {
+      "block_bytes": 4294967296,
+      "metadata_bytes": 2147483648
+    },
+    "task": {
+      "task": "update-heavy",
+      "clients": 64,
+      "warmup_ms": 300000,
+      "measurement_ms": 900000,
+      "initial_state": "golden",
+      "key_selection": "scrambled-zipfian-0.99",
+      "operation_mix": {
+        "get": 0.05,
+        "put": 0.95
+      },
+      "scan_limit": null,
+      "transaction_hot_keys": null,
+      "transaction_reads": null,
+      "transaction_updates": null,
+      "local_mirror": false
+    },
+    "slate_settings": {
+      "flush_interval": "100ms",
+      "wal_enabled": true,
+      "manifest_poll_interval": "1s",
+      "manifest_update_timeout": "300s",
+      "min_filter_keys": 1000,
+      "l0_sst_size_bytes": 67108864,
+      "max_wal_flushes_before_l0_flush": 4096,
+      "l0_max_ssts": 32,
+      "l0_max_ssts_per_key": 32,
+      "l0_flush_parallelism": 4,
+      "max_unflushed_bytes": 2147483648,
+      "compactor_options": {
+        "poll_interval": "5s",
+        "manifest_update_timeout": "300s",
+        "max_concurrent_compactions": 4,
+        "enable_trivial_move": false,
+        "scheduler_options": {
+          "max_compaction_sources": "16"
+        },
+        "worker": {
+          "max_concurrent_compactions": 4,
+          "compactions_poll_interval": "5s",
+          "heartbeat_interval": "10s",
+          "max_sst_size": 268435456,
+          "max_fetch_tasks": 4,
+          "bytes_to_fetch": 2097152,
+          "max_subcompactions": 8,
+          "min_filter_keys": 1000,
+          "compression_codec": null,
+          "metric_level": null,
+          "object_store_max_retries": null
+        },
+        "metric_level": null,
+        "commit_compacted_interval": "1s",
+        "enable_experimental_incremental_compaction": false,
+        "checkpoint_lifetime": "900s",
+        "worker_heartbeat_timeout": "30s",
+        "object_store_max_retries": null
+      },
+      "compression_codec": null,
+      "garbage_collector_options": {
+        "manifest_options": {
+          "interval": "600s",
+          "min_age": "300s",
+          "dry_run": false
+        },
+        "wal_options": {
+          "interval": "600s",
+          "min_age": "300s",
+          "dry_run": false
+        },
+        "wal_fence_options": {
+          "interval": "600s",
+          "min_age": "300s",
+          "dry_run": true
+        },
+        "compacted_options": {
+          "interval": "600s",
+          "min_age": "300s",
+          "dry_run": false
+        },
+        "compactions_options": {
+          "interval": "600s",
+          "min_age": "300s",
+          "dry_run": false
+        },
+        "detach_options": {
+          "interval": "600s"
+        },
+        "metric_level": null,
+        "boundary_files_enabled": true,
+        "object_store_max_retries": null
+      },
+      "metric_level": "Info",
+      "default_ttl_millis": null,
+      "object_store_max_retries": null
+    },
+    "slate_default_settings": {
+      "flush_interval": "100ms",
+      "wal_enabled": true,
+      "manifest_poll_interval": "1s",
+      "manifest_update_timeout": "300s",
+      "min_filter_keys": 1000,
+      "l0_sst_size_bytes": 67108864,
+      "max_wal_flushes_before_l0_flush": 4096,
+      "l0_max_ssts": 8,
+      "l0_max_ssts_per_key": 8,
+      "l0_flush_parallelism": 4,
+      "max_unflushed_bytes": 1073741824,
+      "compactor_options": {
+        "poll_interval": "5s",
+        "manifest_update_timeout": "300s",
+        "max_concurrent_compactions": 4,
+        "enable_trivial_move": false,
+        "scheduler_options": {},
+        "worker": {
+          "max_concurrent_compactions": 4,
+          "compactions_poll_interval": "5s",
+          "heartbeat_interval": "10s",
+          "max_sst_size": 268435456,
+          "max_fetch_tasks": 4,
+          "bytes_to_fetch": 2097152,
+          "max_subcompactions": 4,
+          "min_filter_keys": 1000,
+          "compression_codec": null,
+          "metric_level": null,
+          "object_store_max_retries": null
+        },
+        "metric_level": null,
+        "commit_compacted_interval": "1s",
+        "enable_experimental_incremental_compaction": false,
+        "checkpoint_lifetime": "900s",
+        "worker_heartbeat_timeout": "30s",
+        "object_store_max_retries": null
+      },
+      "compression_codec": null,
+      "garbage_collector_options": {
+        "manifest_options": {
+          "interval": "600s",
+          "min_age": "300s",
+          "dry_run": false
+        },
+        "wal_options": {
+          "interval": "600s",
+          "min_age": "300s",
+          "dry_run": false
+        },
+        "wal_fence_options": {
+          "interval": "600s",
+          "min_age": "300s",
+          "dry_run": true
+        },
+        "compacted_options": {
+          "interval": "600s",
+          "min_age": "300s",
+          "dry_run": false
+        },
+        "compactions_options": {
+          "interval": "600s",
+          "min_age": "300s",
+          "dry_run": false
+        },
+        "detach_options": {
+          "interval": "600s"
+        },
+        "metric_level": null,
+        "boundary_files_enabled": true,
+        "object_store_max_retries": null
+      },
+      "metric_level": "Info",
+      "default_ttl_millis": null,
+      "object_store_max_retries": null
+    },
+    "build_profile": "release",
+    "enabled_features": [
+      "aws",
+      "foyer",
+      "wal_disable",
+      "zstd"
+    ]
+  },
+  "initial_state": {
+    "kind": "golden",
+    "checkpoint_id": "7ce81555-79d8-4f8b-8363-b6fc398cd2d5",
+    "manifest_id": 166,
+    "lsm_digest_sha256": "73fd2fb979198cf1c846b4a296f3c2175a3869d6e127ab398589cfb4fc9924d6"
+  },
+  "client_measurement_ns": 900084610314,
+  "durability_drain_ns": 47643158,
+  "recorded_interval_ns": 900136963388,
+  "application": {
+    "operations": {
+      "flush": {
+        "total": 1,
+        "avg_per_second": 0.0011109420462371952,
+        "p001_per_second": 0.0,
+        "p01_per_second": 0.0,
+        "p50_per_second": 0.0,
+        "p99_per_second": 0.0,
+        "p999_per_second": 0.0,
+        "min_per_second": 0.0,
+        "max_per_second": 0.0
+      },
+      "get": {
+        "total": 5071951,
+        "avg_per_second": 5634.643622354788,
+        "p001_per_second": 3923.393553211693,
+        "p01_per_second": 4318.006662684281,
+        "p50_per_second": 5695.933702950197,
+        "p99_per_second": 6122.679496096418,
+        "p999_per_second": 6234.913515514627,
+        "min_per_second": 3835.530886949501,
+        "max_per_second": 6238.6273917933695
+      },
+      "put": {
+        "total": 96392650,
+        "avg_per_second": 107086.64783322575,
+        "p001_per_second": 74717.63696785516,
+        "p01_per_second": 82242.07000667237,
+        "p50_per_second": 108164.03856312166,
+        "p99_per_second": 116323.35847972092,
+        "p999_per_second": 118757.7771059918,
+        "min_per_second": 72877.08765062527,
+        "max_per_second": 119613.33691045288
+      }
+    },
+    "throughput": {
+      "get": {
+        "total_bytes": 2130219420,
+        "avg_bytes_per_second": 2366550.321389011,
+        "p001_bytes_per_second": 1647825.292348911,
+        "p01_bytes_per_second": 1813562.7983273976,
+        "p50_bytes_per_second": 2392292.1552390824,
+        "p99_bytes_per_second": 2571525.3883604957,
+        "p999_bytes_per_second": 2618663.676516143,
+        "min_bytes_per_second": 1610922.9725187905,
+        "max_bytes_per_second": 2620223.504553215
+      },
+      "put": {
+        "total_bytes": 40484913000,
+        "avg_bytes_per_second": 44976392.08995482,
+        "p001_bytes_per_second": 31381407.526499163,
+        "p01_bytes_per_second": 34541669.40280239,
+        "p50_bytes_per_second": 45428896.1965111,
+        "p99_bytes_per_second": 48855810.56148279,
+        "p999_bytes_per_second": 49878266.38451655,
+        "min_bytes_per_second": 30608376.813262608,
+        "max_bytes_per_second": 50237601.502390206
+      }
+    },
+    "latency": {
+      "durable": {
+        "count": 96392650,
+        "avg_ns": 198107567.35647285,
+        "p001_ns": 83519000,
+        "p01_ns": 97407000,
+        "p50_ns": 186751000,
+        "p99_ns": 452863000,
+        "p999_ns": 858623000,
+        "min_ns": 53632000,
+        "max_ns": 1465343000
+      },
+      "flush": {
+        "count": 1,
+        "avg_ns": 47024000.0,
+        "p001_ns": 47039000,
+        "p01_ns": 47039000,
+        "p50_ns": 47039000,
+        "p99_ns": 47039000,
+        "p999_ns": 47039000,
+        "min_ns": 47008000,
+        "max_ns": 47039000
+      },
+      "get": {
+        "count": 5071951,
+        "avg_ns": 9887842.157189565,
+        "p001_ns": 26000,
+        "p01_ns": 33000,
+        "p50_ns": 83000,
+        "p99_ns": 50335000,
+        "p999_ns": 95359000,
+        "min_ns": 14000,
+        "max_ns": 1437695000
+      },
+      "put": {
+        "count": 96392650,
+        "avg_ns": 75270.50018855186,
+        "p001_ns": 5000,
+        "p01_ns": 7000,
+        "p50_ns": 57000,
+        "p99_ns": 334000,
+        "p999_ns": 815000,
+        "min_ns": 3000,
+        "max_ns": 8615000
+      }
+    }
+  },
+  "object_store": {
+    "requests": {
+      "DELETE": {
+        "total": 2676,
+        "avg_per_second": 2.9728809157307343,
+        "p001_per_second": 0.0,
+        "p01_per_second": 0.0,
+        "p50_per_second": 0.0,
+        "p99_per_second": 208.0448729906105,
+        "p999_per_second": 252.0707350813956,
+        "min_per_second": 0.0,
+        "max_per_second": 266.0110301473651
+      },
+      "GET": {
+        "total": 2066870,
+        "avg_per_second": 2296.1727871062717,
+        "p001_per_second": 1789.8264888506917,
+        "p01_per_second": 2054.8523053967187,
+        "p50_per_second": 2292.9749996935784,
+        "p99_per_second": 2629.019433711654,
+        "p999_per_second": 2698.0285343497794,
+        "min_per_second": 1630.650846564342,
+        "max_per_second": 2761.0289245390136
+      },
+      "HEAD": {
+        "total": 94,
+        "avg_per_second": 0.10442855234629636,
+        "p001_per_second": 0.0,
+        "p01_per_second": 0.0,
+        "p50_per_second": 0.0,
+        "p99_per_second": 1.0006830862883622,
+        "p999_per_second": 2.0006016189182394,
+        "min_per_second": 0.0,
+        "max_per_second": 2.0009252258234955
+      },
+      "LIST": {
+        "total": 13,
+        "avg_per_second": 0.014442246601083538,
+        "p001_per_second": 0.0,
+        "p01_per_second": 0.0,
+        "p50_per_second": 0.0,
+        "p99_per_second": 0.0,
+        "p999_per_second": 3.0000203041374185,
+        "min_per_second": 0.0,
+        "max_per_second": 4.998898412752376
+      },
+      "POST": {
+        "total": 3367,
+        "avg_per_second": 3.740541869680636,
+        "p001_per_second": 0.0,
+        "p01_per_second": 0.9991172499361638,
+        "p50_per_second": 1.9996850396078365,
+        "p99_per_second": 20.994689456286103,
+        "p999_per_second": 27.995672652886697,
+        "min_per_second": 0.0,
+        "max_per_second": 30.999596912241348
+      },
+      "PUT": {
+        "total": 18903,
+        "avg_per_second": 21.0001375000217,
+        "p001_per_second": 5.00007732619585,
+        "p01_per_second": 7.000173401295323,
+        "p50_per_second": 13.000376438900163,
+        "p99_per_second": 132.00112979766993,
+        "p999_per_second": 149.00089713440164,
+        "min_per_second": 3.0000342273905,
+        "max_per_second": 168.99527303321798
+      }
+    },
+    "throughput": {
+      "DELETE": {
+        "total_bytes": 1122136,
+        "avg_bytes_per_second": 1246.6280639964214,
+        "p001_bytes_per_second": 0.0,
+        "p01_bytes_per_second": 0.0,
+        "p50_bytes_per_second": 0.0,
+        "p99_bytes_per_second": 86104.57180898891,
+        "p999_bytes_per_second": 104609.35505877915,
+        "min_bytes_per_second": 0.0,
+        "max_bytes_per_second": 110628.58721436885
+      },
+      "GET": {
+        "total_bytes": 99492779470,
+        "avg_bytes_per_second": 110530712.0102278,
+        "p001_bytes_per_second": 7032899.209651919,
+        "p01_bytes_per_second": 8061282.539924258,
+        "p50_bytes_per_second": 9040453.140983514,
+        "p99_bytes_per_second": 1450990329.3090212,
+        "p999_bytes_per_second": 1716267514.1805584,
+        "min_bytes_per_second": 6357183.361666692,
+        "max_bytes_per_second": 1752135835.4342792
+      },
+      "LIST": {
+        "total_bytes": 4035693,
+        "avg_bytes_per_second": 4483.421039405125,
+        "p001_bytes_per_second": 0.0,
+        "p01_bytes_per_second": 0.0,
+        "p50_bytes_per_second": 0.0,
+        "p99_bytes_per_second": 0.0,
+        "p999_bytes_per_second": 1009760.834061325,
+        "min_bytes_per_second": 0.0,
+        "max_bytes_per_second": 1792285.0413145858
+      },
+      "POST": {
+        "total_bytes": 2984050,
+        "avg_bytes_per_second": 3315.1066130741024,
+        "p001_bytes_per_second": 0.0,
+        "p01_bytes_per_second": 504.7067981562131,
+        "p50_bytes_per_second": 1595.58066065983,
+        "p99_bytes_per_second": 23010.13792276671,
+        "p999_bytes_per_second": 33049.07558430683,
+        "min_bytes_per_second": 0.0,
+        "max_bytes_per_second": 34880.17716382694
+      },
+      "PUT": {
+        "total_bytes": 142108739074,
+        "avg_bytes_per_second": 157874573.37505722,
+        "p001_bytes_per_second": 40657961.57594965,
+        "p01_bytes_per_second": 43366253.93632924,
+        "p50_bytes_per_second": 83219062.71474218,
+        "p99_bytes_per_second": 1310028508.6485865,
+        "p999_bytes_per_second": 1488647174.6085193,
+        "min_bytes_per_second": 39633132.60811655,
+        "max_bytes_per_second": 1654624812.48937
+      }
+    }
+  },
+  "process": {
+    "cpu_cores": {
+      "avg": 4.824453314887157,
+      "p001": 3.197975769042969,
+      "p01": 3.6744479370117182,
+      "p50": 4.147021789550781,
+      "p99": 15.010308837890625,
+      "p999": 16.377626953125,
+      "min": 2.7408343505859376,
+      "max": 16.795865478515626
+    },
+    "rss_bytes": {
+      "avg": 12691970243.69778,
+      "p001": 10526838784.0,
+      "p01": 10547712000.0,
+      "p50": 12824027136.0,
+      "p99": 13813194752.0,
+      "p999": 13844664320.0,
+      "min": 10517626880.0,
+      "max": 13844664320.0
+    }
+  },
+  "machine": {
+    "cpu_percent": {
+      "avg": 14.846682511435615,
+      "p001": 9.519291877746582,
+      "p01": 11.19898796081543,
+      "p50": 12.701421737670898,
+      "p99": 47.74484634399414,
+      "p999": 51.44508361816406,
+      "min": 8.185840606689453,
+      "max": 53.229976654052734
+    },
+    "memory_used_bytes": {
+      "avg": 13978938891.377775,
+      "p001": 11900141568.0,
+      "p01": 11914412032.0,
+      "p50": 14111485952.0,
+      "p99": 15090544640.0,
+      "p999": 15111270400.0,
+      "min": 11898974208.0,
+      "max": 15123070976.0
+    },
+    "network_receive_bytes_per_second": {
+      "avg": 114827943.60504615,
+      "p001": 8819060.053861199,
+      "p01": 9941379.230917528,
+      "p50": 11170441.763139682,
+      "p99": 1475040681.702775,
+      "p999": 1746350652.6393137,
+      "min": 7852932.364453422,
+      "max": 1787008816.1407623
+    },
+    "network_send_bytes_per_second": {
+      "avg": 166283535.96823585,
+      "p001": 46391756.12925907,
+      "p01": 49004816.62011858,
+      "p50": 89449952.33382078,
+      "p99": 1353308245.877243,
+      "p999": 1528789416.7458422,
+      "min": 44486602.85332686,
+      "max": 1699918216.587564
+    },
+    "disk_read_bytes_per_second": {
+      "avg": 1219.4988762037833,
+      "p001": 0.0,
+      "p01": 0.0,
+      "p50": 0.0,
+      "p99": 0.0,
+      "p999": 86008.15760417334,
+      "min": 0.0,
+      "max": 995152.8491179438
+    },
+    "disk_write_bytes_per_second": {
+      "avg": 16709.71404547631,
+      "p001": 0.0,
+      "p01": 0.0,
+      "p50": 0.0,
+      "p99": 122879.5093421192,
+      "p999": 1934327.729030808,
+      "min": 0.0,
+      "max": 2150955.880131926
+    },
+    "disk_read_operations_per_second": {
+      "avg": 0.04332813541574517,
+      "p001": 0.0,
+      "p01": 0.0,
+      "p50": 0.0,
+      "p99": 0.0,
+      "p999": 5.999452957880394,
+      "min": 0.0,
+      "max": 28.994896782186743
+    },
+    "disk_write_operations_per_second": {
+      "avg": 0.4400437797433335,
+      "p001": 0.0,
+      "p01": 0.0,
+      "p50": 0.0,
+      "p99": 10.999956077175383,
+      "p999": 14.999744539350749,
+      "min": 0.0,
+      "max": 17.004394513691754
+    }
+  },
+  "series": {
+    "file": "series.json",
+    "sha256": "c75977d67f62ca7e4ad6f1476b1086ff409a2bd4a52b81fd3d656aac5fecf666"
+  }
+}
